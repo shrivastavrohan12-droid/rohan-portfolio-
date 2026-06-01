@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Rohan Kumar — BCA student and aspiring software developer. Portfolio showcasing projects, skills, and learning journey." />
+  <title>Rohan Kumar — Aspiring Software Developer</title>
+
+  <!-- Fonts: Inter matches the clean sans-serif in the reference design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#hero" class="nav-logo">Rohan Kumar<span class="logo-dot">.</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#journey" class="nav-link">Journey</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-dark btn-nav">
+        Get in touch
+        <svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO ========== -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for internships &amp; learning opportunities
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm Rohan Kumar.<br />
+            An <span class="text-accent">aspiring software developer</span> learning out loud.
+          </h1>
+
+          <p class="hero-desc">
+            BCA student focused on problem solving, software development, and continuous learning.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-dark">
+              See what I'm building
+              <svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Say hello</a>
+          </div>
+
+          <p class="hero-location">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Moradabad, Uttar Pradesh, India
+          </p>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="profile-ring">
+            <img
+              src="assets/images/profile.png"
+              alt="Rohan Kumar — profile photo"
+              class="profile-img"
+              id="profileImg"
+              width="380"
+              height="380"
+            />
+            <div class="profile-fallback" id="profileFallback" aria-hidden="true">RK</div>
+          </div>
+          <div class="profile-card">
+            <span class="profile-card-label">Currently</span>
+            <span class="profile-card-value">3rd Year · BCA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            About
+          </p>
+          <h2 class="section-title">A student first. A builder, always.</h2>
+          <p class="section-desc">
+            I'm Rohan Kumar, a Bachelor of Computer Applications (BCA) student at Moradabad Institute of Technology, AKTU. Currently in my 4th semester, I'm building a strong foundation in Python, HTML, CSS, and JavaScript while preparing for Sigma 12 — a full-stack development cohort starting June 2026.
+          </p>
+        </div>
+
+        <div class="info-cards reveal">
+          <article class="info-card">
+            <span class="info-card-label">Year</span>
+            <span class="info-card-value">3rd / BCA</span>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">Semester</span>
+            <span class="info-card-value">4th — Done</span>
+          </article>
+          <article class="info-card">
+            <span class="info-card-label">Next</span>
+            <span class="info-card-value">Sigma 12 · Jun 2026</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== JOURNEY ========== -->
+    <section id="journey" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            Learning Journey
+          </p>
+          <h2 class="section-title">From first lines of code to a developer career.</h2>
+          <p class="section-desc">An honest map of where I started, where I am, and where I'm headed.</p>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-marker timeline-marker--past"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-year">2024</h3>
+              <p class="timeline-title">Started BCA</p>
+              <p class="timeline-desc-box">Began Bachelor of Computer Applications at MIT, Moradabad (AKTU).</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker timeline-marker--past"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-year">2025</h3>
+              <p class="timeline-title">Learning Programming Fundamentals</p>
+              <div class="tag-row">
+                <span class="tag tag-neutral">Python</span>
+                <span class="tag tag-neutral">HTML</span>
+                <span class="tag tag-neutral">CSS</span>
+                <span class="tag tag-neutral">JavaScript Basics</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker timeline-marker--next"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-year">
+                2026
+                <span class="badge badge-next">Next</span>
+              </h3>
+              <p class="timeline-title">Sigma 12 Cohort — Starts 2 June 2026</p>
+              <div class="tag-row">
+                <span class="tag tag-neutral">Full Stack Development</span>
+                <span class="tag tag-neutral">Data Structures &amp; Algorithms</span>
+                <span class="tag tag-neutral">Git &amp; GitHub workflows</span>
+                <span class="tag tag-neutral">Industry-style projects</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-marker timeline-marker--future"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-year">
+                2027
+                <span class="badge badge-future">Future</span>
+              </h3>
+              <p class="timeline-title">Graduation &amp; Career Launch</p>
+              <div class="tag-row">
+                <span class="tag tag-neutral">BCA Graduation</span>
+                <span class="tag tag-neutral">Internships</span>
+                <span class="tag tag-neutral">Placements</span>
+                <span class="tag tag-neutral">Begin Software Development career</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            Skills
+          </p>
+          <h2 class="section-title">What I know, what I'm learning, what's next.</h2>
+          <p class="section-desc">No percentage bars — just an honest snapshot of where I am on the path.</p>
+        </div>
+
+        <div class="skills-grid reveal">
+          <article class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-dot skill-dot--current"></span>
+              Current Skills
+            </h3>
+            <div class="tag-row">
+              <span class="tag tag-current">HTML</span>
+              <span class="tag tag-current">CSS</span>
+              <span class="tag tag-current">Python</span>
+              <span class="tag tag-current">JavaScript Basics</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-dot skill-dot--learning"></span>
+              Currently Learning
+            </h3>
+            <div class="tag-row">
+              <span class="tag tag-learning">DSA</span>
+              <span class="tag tag-learning">Git</span>
+              <span class="tag tag-learning">GitHub</span>
+              <span class="tag tag-learning">OOP</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3 class="skill-card-title">
+              <span class="skill-dot skill-dot--upcoming"></span>
+              Upcoming via Sigma 12
+            </h3>
+            <div class="tag-row">
+              <span class="tag tag-upcoming">React</span>
+              <span class="tag tag-upcoming">Node.js</span>
+              <span class="tag tag-upcoming">Express.js</span>
+              <span class="tag tag-upcoming">MongoDB</span>
+              <span class="tag tag-upcoming">REST APIs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Small, honest steps — not flashy claims.</h2>
+          <p class="section-desc">
+            These are the projects I've built while learning — each one taught me something real about writing code, solving problems, and shipping work I'm proud of.
+          </p>
+        </div>
+
+        <div class="projects-grid reveal">
+          <article class="project-card">
+            <div class="project-card-header">
+              <h3 class="project-title">Personal Portfolio Website</h3>
+              <span class="project-status">Live Project</span>
+            </div>
+            <p class="project-desc">This very website — my first professional portfolio. Designed and built using modern AI-assisted development tools, then customized, refined, and maintained as a personal project.</p>
+            <div class="tag-row">
+              <span class="tag tag-neutral">React</span>
+              <span class="tag tag-neutral">Tailwind CSS</span>
+              <span class="tag tag-neutral">Framer Motion</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card-header">
+              <h3 class="project-title">HTML &amp; CSS Practice Pages</h3>
+              <span class="project-status">Learning Project</span>
+            </div>
+            <p class="project-desc">A small collection of static pages I built while learning the fundamentals of layout, the box model, Flexbox, and responsive design.</p>
+            <div class="tag-row">
+              <span class="tag tag-neutral">HTML</span>
+              <span class="tag tag-neutral">CSS</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card-header">
+              <h3 class="project-title">Python Mini Programs</h3>
+              <span class="project-status">Practice</span>
+            </div>
+            <p class="project-desc">Beginner-friendly Python scripts covering loops, conditionals, functions, and basic file handling — small steps that built real intuition.</p>
+            <div class="tag-row">
+              <span class="tag tag-neutral">Python</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-card-header">
+              <h3 class="project-title">JavaScript Basics Sandbox</h3>
+              <span class="project-status">In Progress</span>
+            </div>
+            <p class="project-desc">Exploring variables, DOM events, and small interactive snippets to understand how the browser responds to user input.</p>
+            <div class="tag-row">
+              <span class="tag tag-neutral">JavaScript</span>
+              <span class="tag tag-neutral">DOM</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION ========== -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="split-grid reveal">
+          <div class="split-content">
+            <p class="section-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Education
+            </p>
+            <h2 class="section-title">Currently studying. Always learning.</h2>
+            <p class="section-desc">My academic foundation is where the structured learning happens — the rest is curiosity, side reading, and consistent practice.</p>
+          </div>
+
+          <article class="education-card">
+            <span class="education-date">2024 — Present</span>
+            <h3 class="education-degree">Bachelor of Computer Applications (BCA)</h3>
+            <p class="education-school">Moradabad Institute of Technology</p>
+            <p class="education-university">Dr. A.P.J. Abdul Kalam Technical University (AKTU), Lucknow</p>
+            <span class="badge badge-education">3rd Year · 4th Semester Completed</span>
+          </article>
+        </div>
+
+        <!-- Certifications -->
+        <div class="split-grid reveal" style="margin-top: 5rem;">
+          <div class="split-content">
+            <p class="section-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+              Certifications
+            </p>
+            <h2 class="section-title">Earning the badges that matter — one at a time.</h2>
+          </div>
+        </div>
+
+        <div class="cert-placeholder reveal">
+          <p>I'm intentionally keeping this section honest. No certifications to display yet — I'd rather earn a few meaningful ones through Sigma 12 and real coursework than pad the page with filler. Check back soon — this section will grow with my journey.</p>
+        </div>
+
+        <article class="portfolio-note reveal">
+          <div class="portfolio-note-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </div>
+          <div>
+            <p class="portfolio-note-label">About this portfolio</p>
+            <p class="portfolio-note-text">This is my <strong>first professional portfolio</strong>. It was designed and built using modern AI-assisted development tools, then customized, refined, and maintained by me as a personal project. It reflects how I want to work going forward — using great tools thoughtfully, understanding the code I ship, and improving it as I grow.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <p class="section-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Contact
+            </p>
+            <h2 class="section-title">Let's talk — internships, learning, or just a hello.</h2>
+            <p class="section-desc">I'm open to internship opportunities, mentorship, collaboration on beginner-friendly projects, or simply a friendly conversation about software and learning.</p>
+
+            <ul class="contact-links">
+              <li>
+                <a href="mailto:shrivastavrohan12@gmail.com" class="contact-link">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  shrivastavrohan12@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/shrivastavrohan12-droid" class="contact-link" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  GitHub
+                </a>
+              </li>
+              <!-- LinkedIn: add your profile URL here when ready -->
+            </ul>
+          </div>
+
+          <!-- Web3Forms: set action="https://api.web3forms.com/submit" method="POST" and add hidden access_key when ready -->
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="What's on your mind?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark btn-full" id="submitBtn">
+              Send message
+              <svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="nav-logo">Rohan Kumar<span class="logo-dot">.</span></a>
+      <p>Built with care by Rohan Kumar · BCA @ MIT, AKTU · 2024–2027</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
