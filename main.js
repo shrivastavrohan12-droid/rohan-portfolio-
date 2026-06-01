@@ -115,7 +115,7 @@
     revealElements.forEach((el) => observer.observe(el));
   }
 
-  /* --- Profile image fallback: show initials if assets/images/profile.png fails --- */
+  /* --- Profile fallback if assets/images/profile.png fails to load --- */
   function initProfileFallback() {
     if (!profileImg || !profileFallback) return;
 
@@ -125,15 +125,34 @@
     });
   }
 
-  /* --- Contact form (until Web3Forms access_key is added to the form) --- */
+  /* --- Contact form — Web3Forms (async, no page reload) --- */
   function initContactForm() {
     if (!contactForm || !submitBtn) return;
 
-    const usesWeb3Forms = contactForm.getAttribute('action')?.includes('web3forms');
+    const formStatus = document.getElementById('formStatus');
+    const defaultBtnHTML = submitBtn.innerHTML;
 
-    contactForm.addEventListener('submit', (e) => {
-      if (usesWeb3Forms) return;
+    const showStatus = (message, type) => {
+      if (!formStatus) return;
+      formStatus.textContent = message;
+      formStatus.className = `form-status ${type}`;
+      formStatus.hidden = false;
+    };
 
+    const hideStatus = () => {
+      if (!formStatus) return;
+      formStatus.hidden = true;
+      formStatus.textContent = '';
+      formStatus.className = 'form-status';
+    };
+
+    const resetButton = () => {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = defaultBtnHTML;
+      submitBtn.style.background = '';
+    };
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const name = document.getElementById('name');
@@ -141,27 +160,43 @@
       const message = document.getElementById('message');
 
       if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
-        flashButton('Please fill all fields', '#dc3545');
+        showStatus('Please fill in all fields.', 'error');
         return;
       }
 
-      const subject = encodeURIComponent('Portfolio message from ' + name.value.trim());
-      const body = encodeURIComponent(
-        'From: ' + name.value.trim() + '\nReply-to: ' + email.value.trim() + '\n\n' + message.value.trim()
-      );
-      window.location.href = 'mailto:shrivastavrohan12@gmail.com?subject=' + subject + '&body=' + body;
+      hideStatus();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(contactForm),
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          contactForm.reset();
+          showStatus('Thank you! Your message was sent successfully.', 'success');
+          submitBtn.innerHTML = 'Message sent ✓';
+          submitBtn.style.background = '#1e7e34';
+
+          setTimeout(() => {
+            resetButton();
+            hideStatus();
+          }, 4000);
+        } else {
+          throw new Error(data.message || 'Unable to send message.');
+        }
+      } catch {
+        showStatus(
+          'Something went wrong. Please try again or email shrivastavrohan12@gmail.com directly.',
+          'error'
+        );
+        resetButton();
+      }
     });
-
-    function flashButton(text, color) {
-      const originalHTML = submitBtn.innerHTML;
-      submitBtn.textContent = text;
-      submitBtn.style.background = color;
-
-      setTimeout(() => {
-        submitBtn.innerHTML = originalHTML;
-        submitBtn.style.background = '';
-      }, 2000);
-    }
   }
 
   /* --- Throttled scroll handler for performance --- */

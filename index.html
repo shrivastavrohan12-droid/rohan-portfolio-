@@ -79,14 +79,18 @@
 
         <div class="hero-visual reveal">
           <div class="profile-ring">
-            <img
-              src="assets/images/profile.png"
-              alt="Rohan Kumar — profile photo"
-              class="profile-img"
-              id="profileImg"
-              width="380"
-              height="380"
-            />
+            <div class="profile-img-wrap">
+              <img
+                src="assets/images/profile.png"
+                alt="Rohan Kumar — profile photo"
+                class="profile-img"
+                id="profileImg"
+                width="380"
+                height="380"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
             <div class="profile-fallback" id="profileFallback" aria-hidden="true">RK</div>
           </div>
           <div class="profile-card">
@@ -397,8 +401,17 @@
             </ul>
           </div>
 
-          <!-- Web3Forms: set action="https://api.web3forms.com/submit" method="POST" and add hidden access_key when ready -->
-          <form class="contact-form" id="contactForm" novalidate>
+          <form
+            class="contact-form"
+            id="contactForm"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            novalidate
+          >
+            <input type="hidden" name="access_key" value="54ec97d3-00ec-4b8a-b6fc-eeaad3bed297" />
+            <input type="hidden" name="subject" value="Portfolio contact — Rohan Kumar" />
+            <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
             <div class="form-group">
               <label for="name">Name</label>
               <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
@@ -415,6 +428,7 @@
               Send message
               <svg class="icon-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
             </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
       </div>
