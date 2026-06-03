@@ -1,12 +1,10 @@
 /**
- * Rohan Kumar Portfolio — Main JavaScript
- * Handles navigation, scroll effects, reveal animations, and contact form
+ * Portfolio — navigation, scroll effects, reveal animations, contact form
  */
-
 (function () {
   'use strict';
 
-  /* --- DOM References --- */
+  /* --- Elements we use across the site --- */
   const header = document.querySelector('.site-header');
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
@@ -17,84 +15,77 @@
   const profileFallback = document.getElementById('profileFallback');
   const contactForm = document.getElementById('contactForm');
   const submitBtn = document.getElementById('submitBtn');
+  const formStatus = document.getElementById('formStatus');
 
-  /* --- Header scroll shadow --- */
-  function handleHeaderScroll() {
-    if (!header) return;
-    header.classList.toggle('scrolled', window.scrollY > 10);
+  const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
+  const CONTACT_EMAIL = 'shrivastavrohan12@gmail.com';
+
+  /* --- Sticky header shadow on scroll --- */
+  function updateHeader() {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 10);
   }
 
-  /* --- Mobile navigation toggle --- */
+  /* --- Highlight nav link for the section in view --- */
+  function updateActiveNav() {
+    const offset = (header?.offsetHeight ?? 72) + 40;
+    const scrollPos = window.scrollY + offset;
+    let activeId = '';
+
+    sections.forEach((section) => {
+      const top = section.offsetTop;
+      if (scrollPos >= top && scrollPos < top + section.offsetHeight) {
+        activeId = section.id;
+      }
+    });
+
+    navLinkItems.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    });
+  }
+
+  /* --- Mobile menu open / close --- */
   function initMobileNav() {
     if (!navToggle || !navLinks) return;
+
+    const closeMenu = () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
 
     navToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Close menu when a link is clicked
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
-    // Close menu on outside click
     document.addEventListener('click', (e) => {
-      if (
-        navLinks.classList.contains('open') &&
-        !navLinks.contains(e.target) &&
-        !navToggle.contains(e.target)
-      ) {
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded', 'false');
+      if (navLinks.classList.contains('open') && !navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+        closeMenu();
       }
     });
   }
 
-  /* --- Smooth scroll for anchor links (with header offset) --- */
+  /* --- Smooth scroll (accounts for fixed header height) --- */
   function initSmoothScroll() {
+    const headerHeight = header?.offsetHeight ?? 0;
+
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', (e) => {
-        const targetId = anchor.getAttribute('href');
-        if (!targetId || targetId === '#') return;
-
-        const target = document.querySelector(targetId);
+        const id = anchor.getAttribute('href');
+        if (!id || id === '#') return;
+        const target = document.querySelector(id);
         if (!target) return;
 
         e.preventDefault();
-        const headerHeight = header ? header.offsetHeight : 0;
         const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
-
         window.scrollTo({ top, behavior: 'smooth' });
       });
     });
   }
 
-  /* --- Active nav link highlighting based on scroll position --- */
-  function updateActiveNavLink() {
-    const scrollPos = window.scrollY + (header ? header.offsetHeight + 40 : 100);
-
-    let currentSection = '';
-
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentSection = section.getAttribute('id');
-      }
-    });
-
-    navLinkItems.forEach((link) => {
-      const href = link.getAttribute('href');
-      link.classList.toggle('active', href === `#${currentSection}`);
-    });
-  }
-
-  /* --- Intersection Observer for scroll-reveal animations --- */
-  function initRevealAnimations() {
+  /* --- Fade-in sections when they enter the viewport --- */
+  function initReveal() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       revealElements.forEach((el) => el.classList.add('visible'));
       return;
@@ -115,35 +106,26 @@
     revealElements.forEach((el) => observer.observe(el));
   }
 
-  /* --- Profile fallback if assets/images/profile.png fails to load --- */
-  function initProfileFallback() {
+  /* --- Show initials if profile image fails to load --- */
+  function initProfileImage() {
     if (!profileImg || !profileFallback) return;
-
     profileImg.addEventListener('error', () => {
       profileImg.style.display = 'none';
       profileFallback.classList.add('visible');
     });
   }
 
-  /* --- Contact form — Web3Forms (async, no page reload) --- */
+  /* --- Contact form (Web3Forms + botcheck spam protection) --- */
   function initContactForm() {
     if (!contactForm || !submitBtn) return;
 
-    const formStatus = document.getElementById('formStatus');
     const defaultBtnHTML = submitBtn.innerHTML;
 
-    const showStatus = (message, type) => {
+    const setStatus = (message, type) => {
       if (!formStatus) return;
       formStatus.textContent = message;
       formStatus.className = `form-status ${type}`;
-      formStatus.hidden = false;
-    };
-
-    const hideStatus = () => {
-      if (!formStatus) return;
-      formStatus.hidden = true;
-      formStatus.textContent = '';
-      formStatus.className = 'form-status';
+      formStatus.hidden = !message;
     };
 
     const resetButton = () => {
@@ -160,70 +142,61 @@
       const message = document.getElementById('message');
 
       if (!name.value.trim() || !email.value.trim() || !message.value.trim()) {
-        showStatus('Please fill in all fields.', 'error');
+        setStatus('Please fill in all fields.', 'error');
         return;
       }
 
-      hideStatus();
+      setStatus('', '');
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
+        const response = await fetch(WEB3FORMS_URL, {
           method: 'POST',
           body: new FormData(contactForm),
         });
-
         const data = await response.json();
 
         if (response.ok && data.success) {
           contactForm.reset();
-          showStatus('Thank you! Your message was sent successfully.', 'success');
+          setStatus('Thank you! Your message was sent successfully.', 'success');
           submitBtn.innerHTML = 'Message sent ✓';
           submitBtn.style.background = '#1e7e34';
-
           setTimeout(() => {
             resetButton();
-            hideStatus();
+            setStatus('', '');
           }, 4000);
         } else {
-          throw new Error(data.message || 'Unable to send message.');
+          throw new Error(data.message || 'Send failed');
         }
       } catch {
-        showStatus(
-          'Something went wrong. Please try again or email shrivastavrohan12@gmail.com directly.',
-          'error'
-        );
+        setStatus(`Something went wrong. Please try again or email ${CONTACT_EMAIL} directly.`, 'error');
         resetButton();
       }
     });
   }
 
-  /* --- Throttled scroll handler for performance --- */
-  let ticking = false;
-
+  /* --- Run scroll updates efficiently (one requestAnimationFrame per scroll) --- */
+  let scrollScheduled = false;
   function onScroll() {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        handleHeaderScroll();
-        updateActiveNavLink();
-        ticking = false;
-      });
-      ticking = true;
-    }
+    if (scrollScheduled) return;
+    scrollScheduled = true;
+    requestAnimationFrame(() => {
+      updateHeader();
+      updateActiveNav();
+      scrollScheduled = false;
+    });
   }
 
-  /* --- Initialize everything on DOM ready --- */
   function init() {
-    handleHeaderScroll();
+    updateHeader();
     initMobileNav();
     initSmoothScroll();
-    initRevealAnimations();
-    initProfileFallback();
+    initReveal();
+    initProfileImage();
     initContactForm();
-
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', updateActiveNavLink, { passive: true });
+    window.addEventListener('resize', updateActiveNav, { passive: true });
   }
 
   if (document.readyState === 'loading') {
