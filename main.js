@@ -74,11 +74,28 @@
       anchor.addEventListener('click', (e) => {
         const id = anchor.getAttribute('href');
         if (!id || id === '#') return;
+        
+        e.preventDefault();
+
+        // Fix: Back to top should go exactly to the top (0)
+        if (id === '#top' || id === '#hero') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
         const target = document.querySelector(id);
         if (!target) return;
 
-        e.preventDefault();
-        const top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        let top = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        
+        // Fix: If navigating to projects, focus on the grid so the cards are fully visible
+        if (id === '#projects') {
+           const grid = target.querySelector('.projects-grid');
+           if (grid) {
+             top = grid.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+           }
+        }
+
         window.scrollTo({ top, behavior: 'smooth' });
       });
     });
@@ -188,7 +205,36 @@
     });
   }
 
+  /* --- Apply centralized configuration --- */
+  function applyConfig() {
+    if (typeof CONFIG === 'undefined') return;
+
+    const safeSetHref = (id, url) => {
+      const el = document.getElementById(id);
+      if (el && url) el.href = url;
+    };
+
+    safeSetHref('resumeLink', CONFIG.resume.path);
+    safeSetHref('linkedinContact', CONFIG.social.linkedin);
+    
+    // Currency Converter
+    safeSetHref('projCurrencyRepo', 'https://github.com/shrivastavrohan12-droid/Currency-Converter');
+    safeSetHref('projCurrencyDemo', 'https://currency-converter-k4eq.onrender.com');
+
+    // Weather Dashboard
+    safeSetHref('projWeatherRepo', 'https://github.com/shrivastavrohan12-droid/Weather-Dashboard');
+    safeSetHref('projWeatherDemo', 'https://weather-dashboard-uq1x.onrender.com');
+
+    // Personal Portfolio
+    safeSetHref('projPortfolioRepo', CONFIG.portfolio.repository);
+
+    // Certifications
+    safeSetHref('certPython1', CONFIG.certifications.pythonEssentials1);
+    safeSetHref('certPython2', CONFIG.certifications.pythonEssentials2);
+  }
+
   function init() {
+    applyConfig();
     updateHeader();
     initMobileNav();
     initSmoothScroll();
